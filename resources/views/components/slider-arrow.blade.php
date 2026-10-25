@@ -1,0 +1,1 @@
+<svg {{ $attributes->class(['slider-arrow']) }} width="47" height="10" viewBox="0 0 47 10" fill="none" aria-hidden="true" focusable="false"><path d="M46 5H1.5M1.5 5 5.8.8M1.5 5l4.3 4.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>

@@ -1,0 +1,628 @@
+/* ==========================================================================
+   Consultation request page (Figma: "Submit Request" — Large/Small Desktop, Tablet, Mobile)
+   Uses the tokens and breakpoints from app.css:
+     ≥1280 large desktop · 1024–1279 small desktop · 768–1023 tablet · <768 mobile
+   ========================================================================== */
+
+.page-request {
+    --footer-gap: 117px;
+}
+
+.page-request .breadcrumb__accent {
+    color: var(--primary-900);
+}
+
+.req {
+    padding-top: 168px;
+}
+
+.req__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    align-items: start;
+    margin-top: 80px;
+}
+
+/* --------------------------------------------------------------------------
+   Info column
+   -------------------------------------------------------------------------- */
+.req-info {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.req-info__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.req-info__badge {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+    background: var(--info-300);
+    color: var(--white);
+}
+
+.req-info__title {
+    margin-top: 12px;
+    color: var(--primary-700);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 37px;
+}
+
+.req-info__text {
+    margin-top: 8px;
+    color: var(--neutral-950);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.req-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.req-contacts__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.req-contacts__label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--neutral-500);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 19px;
+}
+
+.req-contacts__value {
+    color: var(--neutral-950);
+    font-size: 16px;
+    line-height: 25px;
+    unicode-bidi: isolate;
+    transition: color 0.2s;
+}
+
+.req-contacts__value:hover {
+    color: var(--primary-900);
+}
+
+/* --------------------------------------------------------------------------
+   Form card
+   -------------------------------------------------------------------------- */
+.req-card {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 40px;
+    border-radius: 24px;
+    background: var(--bg-base);
+}
+
+.req-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.req-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    align-self: stretch;
+}
+
+.req-field {
+    min-width: 0;
+}
+
+.req-submit {
+    align-self: flex-end; /* end side (left), as in the design */
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.req-submit[disabled] {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+/* Status messages (not in the design: shown after submitting) */
+.req-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid rgba(43, 184, 104, 0.35);
+    border-radius: 16px;
+    background: rgba(43, 184, 104, 0.08);
+    color: #18794a;
+    font-size: 14px;
+    line-height: 22px;
+    animation: fade-in 0.3s ease;
+}
+
+.req-alert .icon {
+    flex: none;
+    margin-top: 1px;
+}
+
+.req-alert--error {
+    border-color: rgba(255, 116, 118, 0.45);
+    background: rgba(255, 116, 118, 0.08);
+    color: #c2383b;
+}
+
+/* --------------------------------------------------------------------------
+   Floating-label field
+   -------------------------------------------------------------------------- */
+.field {
+    position: relative;
+    display: block;
+    height: 70px;
+    border: 1px solid var(--divider-100);
+    border-radius: 16px;
+    background: var(--bg-base);
+    cursor: text;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field:hover {
+    border-color: rgba(0, 0, 0, 0.18);
+}
+
+.field:focus-within,
+.field.is-open {
+    border-color: var(--primary-900);
+    box-shadow: 0 0 0 1px var(--primary-900); /* 2px focus ring without a layout shift */
+}
+
+.field__input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 35px 23px 11px; /* the card's 1px border + these = the design's 36 / 24 / 12 */
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--neutral-950);
+    font: inherit;
+    font-size: 14px;
+    line-height: 22px;
+    text-align: right;
+    outline: none;
+    resize: none;
+}
+
+.field__input[dir="ltr"] {
+    text-align: right;
+}
+
+.field__label {
+    position: absolute;
+    top: 23px;
+    inset-inline: 23px;
+    overflow: hidden;
+    color: var(--neutral-500);
+    font-size: 14px;
+    line-height: 22px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: top 0.18s var(--ease), font-size 0.18s var(--ease), line-height 0.18s var(--ease);
+}
+
+/* Focused or filled: the label moves up and the value shows below it */
+.field__input:focus + .field__label,
+.field__input:not(:placeholder-shown) + .field__label,
+.field--select .field__label {
+    top: 12px;
+    font-size: 12px;
+    line-height: 19px;
+}
+
+/* Textarea: label stays at the top, text starts under it */
+.field--area {
+    height: 160px;
+}
+
+.field--area .field__input {
+    padding: 50px 23px 20px;
+}
+
+.field--area .field__label,
+.field--area .field__input:focus + .field__label,
+.field--area .field__input:not(:placeholder-shown) + .field__label {
+    top: 23px;
+}
+
+/* Errors */
+.field.is-invalid,
+.req-type.is-invalid .choice {
+    border-color: var(--error-300);
+}
+
+.field.is-invalid:focus-within {
+    box-shadow: 0 0 0 1px var(--error-300);
+}
+
+.field__error {
+    margin-top: 6px;
+    padding-inline: 8px;
+    color: #d6393c;
+    font-size: 12px;
+    line-height: 19px;
+}
+
+/* --------------------------------------------------------------------------
+   Product select (native without JS, custom listbox with JS)
+   -------------------------------------------------------------------------- */
+.field--select {
+    cursor: pointer;
+}
+
+.field--select .field__native {
+    padding-inline-end: 51px;
+    appearance: none;
+    cursor: pointer;
+}
+
+.field__chevron {
+    position: absolute;
+    top: 50%;
+    left: 23px;
+    margin-top: -10px;
+    color: var(--neutral-950);
+    pointer-events: none;
+    transition: transform 0.2s var(--ease);
+}
+
+/* With JS: the label floats only once a product is picked */
+.js .field--select .field__label {
+    top: 23px;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.js .field--select.is-filled .field__label {
+    top: 12px;
+    font-size: 12px;
+    line-height: 19px;
+}
+
+.js .field__native {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    opacity: 0;
+}
+
+.field__trigger {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 35px 23px 11px 51px;
+    border-radius: inherit;
+    color: var(--neutral-950);
+    font-size: 14px;
+    line-height: 22px;
+    text-align: right;
+    outline: none;
+}
+
+.field__value {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.field__panel {
+    position: absolute;
+    top: calc(100% + 1px);
+    inset-inline: -1px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-height: 358px;
+    padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--divider-100);
+    border-radius: 16px;
+    background: var(--bg-base);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    cursor: default;
+    animation: field-panel-in 0.18s var(--ease);
+}
+
+.field__panel[hidden] {
+    display: none;
+}
+
+@keyframes field-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+.field__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field__group-title {
+    color: var(--neutral-500);
+    font-size: 12px;
+    line-height: 19px;
+}
+
+.field__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-inline: -8px;
+    padding: 0 8px;
+    border-radius: 6px;
+    color: var(--neutral-950);
+    font-size: 12px;
+    line-height: 19px;
+    cursor: pointer;
+}
+
+.field__option + .field__option {
+    position: relative;
+    margin-top: 8px;
+}
+
+.field__option + .field__option::before {
+    content: "";
+    position: absolute;
+    top: -4.5px;
+    inset-inline: 8px;
+    height: 1px;
+    background: var(--divider-50);
+}
+
+.field__option .icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    visibility: hidden;
+}
+
+.field__option[aria-selected="true"] .icon {
+    visibility: visible;
+}
+
+.field__panel:focus {
+    outline: none;
+}
+
+/* Hover, and the keyboard cursor while navigating with arrow keys */
+.field__option:hover,
+.field__panel[data-kbd] .field__option.is-active {
+    background: var(--bg-surface-tint);
+    color: var(--primary-950);
+}
+
+/* --------------------------------------------------------------------------
+   Product type (radio cards)
+   -------------------------------------------------------------------------- */
+.req-type {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.req-type__label {
+    flex: none;
+    color: #000;
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.req-type__options {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(2, 155px);
+    gap: 10px;
+}
+
+.choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 70px;
+    padding: 24px;
+    border: 1px solid var(--divider-100);
+    border-radius: 16px;
+    background: var(--bg-base);
+    color: var(--neutral-900);
+    font-size: 14px;
+    line-height: 22px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.choice:hover {
+    border-color: var(--primary-300);
+}
+
+.choice:has(.choice__input:checked) {
+    border-color: var(--primary-300);
+}
+
+.choice__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    clip-path: inset(50%);
+}
+
+.choice__mark {
+    position: relative;
+    flex: none;
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    transition: border-color 0.2s;
+}
+
+.choice__mark::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: var(--neutral-950);
+    transform: scale(0);
+    transition: transform 0.18s var(--ease);
+}
+
+.choice__input:checked + .choice__mark {
+    border-color: rgba(0, 0, 0, 0.5);
+}
+
+.choice__input:checked + .choice__mark::after {
+    transform: scale(1);
+}
+
+.choice__input:focus-visible + .choice__mark {
+    outline: 2px solid var(--primary-700);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Small desktop — 1024 to 1279
+   ========================================================================== */
+@media (max-width: 1279.98px) {
+    .page-request {
+        --footer-gap: 133px;
+    }
+
+    .req__grid {
+        grid-template-columns: minmax(0, 440fr) minmax(0, 500fr);
+    }
+}
+
+/* ==========================================================================
+   Tablet — 768 to 1023
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+    .page-request {
+        --footer-gap: 153px;
+    }
+
+    .req {
+        padding-top: 125px;
+    }
+
+    .req__grid {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 40px;
+    }
+
+    .req-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .req-field--wide {
+        grid-column: 1 / -1;
+    }
+
+    .req-type__options {
+        flex: 1;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 484px;
+    }
+}
+
+/* ==========================================================================
+   Mobile — < 768
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    .page-request {
+        --footer-gap: 88px;
+    }
+
+    .req {
+        padding-top: 121px;
+    }
+
+    .req-info__title {
+        font-size: 20px;
+        line-height: 31px;
+    }
+
+    .req-card {
+        padding: 16px;
+    }
+
+    .req-fields {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .req-type {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .req-type__options {
+        max-width: none;
+    }
+
+    .req-form {
+        align-items: stretch;
+    }
+
+    .req-submit {
+        align-self: stretch;
+        padding: 16px 32px;
+        border-radius: 12px;
+        font-size: 16px;
+        line-height: 25px;
+    }
+
+    .req-submit .icon {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .field__panel,
+    .req-alert {
+        animation: none;
+    }
+}

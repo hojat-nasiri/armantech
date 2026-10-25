@@ -1,0 +1,663 @@
+/* ==========================================================================
+   Product category page (Figma: "Product Category" — Large/Small Desktop, Tablet, Mobile)
+   Uses the tokens and breakpoints from app.css:
+     ≥1280 large desktop · 1024–1279 small desktop · 768–1023 tablet · <768 mobile
+   ========================================================================== */
+
+.page-catalog {
+    --footer-gap: 98px;
+}
+
+.catalog {
+    padding-top: 168px;
+}
+
+/* --------------------------------------------------------------------------
+   Intro: title, description, CTA
+   -------------------------------------------------------------------------- */
+.catalog-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.catalog-intro__text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.catalog-intro__title {
+    color: var(--neutral-900);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.5625;
+}
+
+.catalog-intro__desc {
+    position: relative;
+    max-width: 733px;
+    color: var(--neutral-950);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.catalog-intro__toggle {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Body: filters sidebar + products
+   -------------------------------------------------------------------------- */
+.catalog-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 80px;
+}
+
+.catalog-products {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+}
+
+/* Filters ----------------------------------------------------------------- */
+.filters {
+    position: sticky;
+    top: 24px;
+    flex: none;
+    width: 264px;
+    padding: 16px 16px 32px;
+    border-radius: 16px;
+    background: var(--bg-base);
+}
+
+.filters__form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.filters__panel-head {
+    display: none;
+}
+
+.filters__title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--divider-50);
+    color: var(--neutral-500);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.filters__groups {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.filters__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.filters__group + .filters__group {
+    padding-top: 24px;
+    border-top: 1px solid var(--divider-50);
+}
+
+.filters__group-title {
+    float: inline-start; /* keeps the legend inside the flow so margins apply */
+    width: 100%;
+    padding: 0;
+    color: var(--neutral-950);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.filters__options {
+    display: flex;
+    clear: both;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding-top: 16px;
+}
+
+.filters__apply {
+    width: 100%;
+}
+
+/* The open filter panel must sit above the absolutely positioned site header */
+.filters-open .site-main {
+    z-index: 70;
+}
+
+/* Hide the apply button on desktop once JS applies filters on change */
+.js .filters__apply {
+    display: none;
+}
+
+/* Checkbox ---------------------------------------------------------------- */
+.check {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--neutral-900);
+    font-size: 12px;
+    line-height: 19px;
+    cursor: pointer;
+}
+
+.check__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    clip-path: inset(50%);
+}
+
+.check__box {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    background: var(--bg-base);
+    color: var(--neutral-950);
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.check__box .icon {
+    width: 12px;
+    height: 12px;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.15s, transform 0.15s var(--ease);
+}
+
+.check:hover .check__input:not(:disabled) + .check__box {
+    border-color: var(--primary-700);
+}
+
+.check__input:checked + .check__box {
+    border-color: rgba(0, 0, 0, 0.5);
+}
+
+.check__input:checked + .check__box .icon,
+.check__input:disabled + .check__box .icon {
+    opacity: 1;
+    transform: none;
+}
+
+/* "All brands" selected: the individual brands show as included but locked */
+.check__input:disabled + .check__box {
+    border-color: var(--divider-50);
+    background: var(--bg-disable);
+    color: var(--neutral-300);
+}
+
+.check:has(.check__input:disabled) {
+    cursor: default;
+}
+
+.check__input:focus-visible + .check__box {
+    outline: 2px solid var(--primary-700);
+    outline-offset: 2px;
+}
+
+/* Filter toggle (tablet & mobile) ---------------------------------------- */
+.filter-toggle {
+    display: none;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--divider-100);
+    border-radius: 8px;
+    background: var(--bg-base);
+    color: var(--neutral-950);
+    font-size: 12px;
+    line-height: 19px;
+    transition: border-color 0.2s;
+}
+
+.filter-toggle:hover {
+    border-color: var(--primary-300);
+}
+
+.filter-toggle__sep {
+    width: 1px;
+    height: 19px;
+    background: var(--divider-100);
+}
+
+.filter-toggle__label {
+    margin-inline-end: -6px; /* text sits 2px from the chevron in the design */
+}
+
+/* Product grid ------------------------------------------------------------ */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 8px;
+}
+
+.product-grid__item {
+    display: flex;
+}
+
+.product-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--bg-base);
+    color: var(--neutral-950);
+    transition: box-shadow 0.2s ease;
+}
+
+.product-card:hover,
+.product-card:focus-visible {
+    box-shadow: inset 0 0 0 1px var(--primary-300), var(--shadow-normal);
+}
+
+.product-card__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.product-card__title {
+    min-height: 38px; /* two lines, so cards line up like the design */
+    font-size: 12px;
+    line-height: 19px;
+}
+
+/* First page: show only the rows drawn in the design until "نمایش بیشتر" is used */
+.product-grid[data-collapsed] > li:nth-child(n + 17) {
+    display: none;
+}
+
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+    .product-grid[data-collapsed] > li:nth-child(n + 16) {
+        display: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .product-grid[data-collapsed] > li:nth-child(n + 14) {
+        display: none;
+    }
+}
+
+.product-card__chevron {
+    display: none;
+}
+
+.nobr {
+    white-space: nowrap;
+}
+
+.product-grid__item.is-new {
+    animation: catalog-in 0.35s var(--ease) both;
+}
+
+@keyframes catalog-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+.catalog-empty {
+    padding: 40px 16px;
+    border-radius: 16px;
+    background: var(--bg-base);
+    color: var(--neutral-500);
+    text-align: center;
+}
+
+/* Load more --------------------------------------------------------------- */
+.catalog-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    color: var(--primary-950);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+    transition: background-color 0.2s;
+}
+
+.catalog-more .icon {
+    color: var(--neutral-950);
+}
+
+.catalog-more:hover {
+    background: rgba(10, 56, 86, 0.05);
+}
+
+.catalog-more.is-loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+[data-catalog-results].is-loading .product-grid {
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+/* ==========================================================================
+   Small desktop — 1024 to 1279
+   ========================================================================== */
+@media (max-width: 1279.98px) {
+    .page-catalog {
+        --footer-gap: 142px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* ==========================================================================
+   Tablet — 768 to 1023
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+    .page-catalog {
+        --footer-gap: 120px;
+    }
+
+    .catalog {
+        padding-top: 125px;
+    }
+
+    /* Description is clamped with a fade and a chevron to expand it */
+    .catalog-intro__desc {
+        max-width: none;
+        max-height: 154px;
+        overflow: hidden;
+        transition: max-height 0.35s var(--ease);
+    }
+
+    .catalog-intro__desc::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0;
+        height: 94px;
+        background: linear-gradient(180deg, rgba(248, 249, 252, 0) 0%, var(--bg-surface) 82%);
+        pointer-events: none;
+        transition: opacity 0.2s;
+    }
+
+    .catalog-intro__toggle {
+        position: absolute;
+        bottom: 8px;
+        left: 50%;
+        display: flex;
+        color: var(--neutral-950);
+        transform: translateX(-50%);
+        transition: transform 0.25s var(--ease);
+    }
+
+    .is-expanded .catalog-intro__desc {
+        max-height: none;
+    }
+
+    .is-expanded .catalog-intro__desc::after {
+        opacity: 0;
+    }
+
+    /* Text short enough to fit: no fade, no toggle */
+    .is-fit .catalog-intro__desc::after,
+    .is-fit .catalog-intro__toggle {
+        display: none;
+    }
+
+    .is-expanded .catalog-intro__toggle {
+        position: static;
+        align-self: center;
+        transform: rotate(180deg);
+    }
+
+    .catalog-body {
+        display: block;
+        margin-top: 64px;
+    }
+
+    .catalog-products {
+        gap: 24px;
+    }
+
+    .filter-toggle {
+        display: inline-flex;
+        margin-bottom: 8px; /* 32px to the grid */
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .product-card__title {
+        min-height: 57px; /* three lines on the narrower tablet cards */
+    }
+
+    /* Filters become a full-screen panel */
+    .filters {
+        position: fixed;
+        inset: 0;
+        z-index: 105;
+        display: none;
+        width: auto;
+        padding: 40px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        border-radius: 0;
+    }
+
+    .filters.is-open {
+        display: block;
+        animation: catalog-panel-in 0.25s var(--ease);
+    }
+
+    @keyframes catalog-panel-in {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+    }
+
+    .filters__form {
+        gap: 24px;
+    }
+
+    .filters__panel-head {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .filters__back {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--primary-900);
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 19px;
+    }
+
+    .filters__back:hover {
+        color: var(--primary-950);
+    }
+
+    .filters__panel-title {
+        color: var(--neutral-900);
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.55;
+    }
+
+    .filters__title {
+        display: none;
+    }
+
+    .filters__groups {
+        gap: 16px;
+    }
+
+    .filters__group + .filters__group {
+        padding-top: 16px;
+    }
+
+    .js .filters__apply {
+        display: flex;
+    }
+}
+
+/* ==========================================================================
+   Mobile — < 768
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    .page-catalog {
+        --footer-gap: 85px;
+    }
+
+    .catalog {
+        padding-top: 121px;
+    }
+
+    .catalog-intro {
+        margin-top: 40px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--bg-base);
+    }
+
+    .catalog-intro__title {
+        font-size: 16px;
+    }
+
+    .catalog-intro__desc {
+        max-height: 117px;
+    }
+
+    .catalog-intro__desc::after {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--bg-base) 85%);
+    }
+
+    .catalog-intro__toggle {
+        bottom: 0;
+    }
+
+    .catalog-intro__cta {
+        align-self: stretch;
+    }
+
+    .catalog-body {
+        margin-top: 24px;
+    }
+
+    .catalog-products {
+        gap: 16px;
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--bg-base);
+    }
+
+    .filter-toggle {
+        margin-bottom: 0;
+        padding: 8px 8px 8px 4px;
+    }
+
+    .filter-toggle__sep {
+        height: 21px;
+    }
+
+    /* Products become a list */
+    .product-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        border-top: 1px solid var(--divider-50);
+    }
+
+    .product-grid__item {
+        padding-block: 16px;
+        border-bottom: 1px solid var(--divider-50);
+    }
+
+    .product-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .product-card:hover,
+    .product-card:focus-visible {
+        box-shadow: none;
+    }
+
+    .product-card:hover .product-card__title {
+        color: var(--primary-900);
+    }
+
+    .product-card__image {
+        flex: none;
+        width: 80px;
+    }
+
+    .product-card__title {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        transition: color 0.2s;
+    }
+
+    .product-card__chevron {
+        display: block;
+        flex: none;
+    }
+
+    .filters {
+        padding: 40px 16px;
+    }
+
+    .filters__panel-title {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .product-grid__item.is-new,
+    .filters.is-open {
+        animation: none;
+    }
+}

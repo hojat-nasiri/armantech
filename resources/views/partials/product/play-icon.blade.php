@@ -1,0 +1,1 @@
+<svg viewBox="0 0 42 42" width="42" height="42" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M21 0a21 21 0 1 1 0 42 21 21 0 0 1 0-42Zm-4 12.3v17.4c0 .8.9 1.3 1.6.9l13.3-8.7a1 1 0 0 0 0-1.7L18.6 11.4c-.7-.4-1.6.1-1.6.9Z"/></svg>

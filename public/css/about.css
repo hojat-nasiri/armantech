@@ -1,0 +1,938 @@
+/* ==========================================================================
+   About page (Figma: "About Us" — Large/Small Desktop, Tablet, Mobile)
+   Uses the tokens and breakpoints from app.css:
+     ≥1280 large desktop · 1024–1279 small desktop · 768–1023 tablet · <768 mobile
+   ========================================================================== */
+
+.page-about {
+    --footer-gap: 202px;
+}
+
+.ab {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+    padding-top: 215px;
+}
+
+.ab-section {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Split blocks: intro and team (text on the start side, photo on the end side)
+   -------------------------------------------------------------------------- */
+.ab-split {
+    display: grid;
+    grid-template-columns: minmax(0, 472fr) minmax(0, 600fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.ab-team {
+    grid-template-columns: minmax(0, 526fr) minmax(0, 546fr);
+}
+
+.ab-split__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ab-split__head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.ab-badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 16px;
+    background: var(--info-300);
+    color: var(--white);
+}
+
+.ab-badge--logo .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.ab-badge--team {
+    width: 48px;
+    height: 48px;
+}
+
+.ab-split__kicker {
+    color: var(--primary-700);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 37px;
+}
+
+.ab-split__title {
+    color: var(--neutral-950);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 43px;
+}
+
+.ab-split__text {
+    color: var(--neutral-950);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.ab-split__media {
+    height: 477px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #dfe5ee;
+}
+
+.ab-team .ab-split__media {
+    height: 433px;
+}
+
+.ab-split__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Vision & mission
+   -------------------------------------------------------------------------- */
+.ab-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 120px;
+}
+
+.ab-pillar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.ab-pillar__title {
+    margin-top: 16px;
+    color: var(--neutral-950);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 25px;
+}
+
+.ab-pillar__text {
+    margin-top: 8px;
+    color: var(--primary-700);
+    font-size: 12px;
+    line-height: 19px;
+}
+
+/* --------------------------------------------------------------------------
+   Areas of expertise (accordion)
+   -------------------------------------------------------------------------- */
+.ab-acc {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(736px, 100%);
+    margin-inline: auto;
+}
+
+.ab-acc__item {
+    border: 1px solid var(--divider-100);
+    border-radius: 16px;
+    background: var(--bg-base);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ab-acc__item:hover {
+    border-color: rgba(0, 0, 0, 0.18);
+}
+
+.ab-acc__item.is-open {
+    border-color: var(--primary-900);
+    box-shadow: 0 0 0 0.5px var(--primary-900); /* 1.5px border without shifting the layout */
+}
+
+.ab-acc__heading {
+    font: inherit;
+}
+
+.ab-acc__toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 23px;
+    border-radius: inherit;
+    text-align: start;
+}
+
+.ab-acc__toggle:focus-visible {
+    outline: 2px solid var(--primary-700);
+    outline-offset: -2px;
+}
+
+.ab-acc__chip {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #eaf8f0;
+    color: #229353;
+}
+
+.ab-acc__title {
+    flex: 1;
+    color: var(--neutral-950);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+    text-align: right;
+}
+
+.ab-acc__chevron {
+    flex: none;
+    color: var(--neutral-900);
+    transition: transform 0.25s var(--ease);
+}
+
+.ab-acc__item.is-open .ab-acc__chevron {
+    transform: rotate(180deg);
+}
+
+.ab-acc__panel {
+    padding: 0 63px 23px 63px; /* body aligns with the title, after the 32px chip */
+    padding-inline-end: 23px;
+    animation: ab-acc-in 0.25s var(--ease);
+}
+
+@keyframes ab-acc-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}
+
+.ab-acc__text {
+    margin-top: -9px;
+    color: var(--neutral-900);
+    font-size: 12px;
+    line-height: 19px;
+}
+
+.ab-acc__group-title {
+    margin-top: 16px;
+    color: var(--neutral-500);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 19px;
+}
+
+.ab-acc__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.ab-acc__list li {
+    position: relative;
+    padding-inline-start: 14px;
+    color: var(--neutral-900);
+    font-size: 12px;
+    line-height: 19px;
+}
+
+.ab-acc__list li::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    inset-inline-start: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--primary-300);
+}
+
+/* --------------------------------------------------------------------------
+   Professional services
+   -------------------------------------------------------------------------- */
+.ab-services {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 40px;
+    border-radius: 40px;
+    background: var(--bg-base);
+}
+
+/* RTL: the robot visual sits on the start (right) side, the list beside it */
+.ab-services__body {
+    display: grid;
+    grid-template-columns: 273px minmax(0, 1fr);
+    gap: 40px;
+}
+
+.ab-services__content {
+    --sep-end: 40px; /* hairlines stop short of the end edge */
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.ab-services__list {
+    align-self: stretch;
+}
+
+.ab-services__list li {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14.5px 0 15px;
+    color: var(--neutral-950);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.ab-services__list li::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0 var(--sep-end);
+    height: 1px;
+    background: var(--divider-50);
+}
+
+.ab-services__list li:first-child {
+    padding-top: 0;
+}
+
+.ab-services__list .icon {
+    flex: none;
+    color: var(--primary-700);
+}
+
+/* Robot visual: photo pill with two offset outlines */
+.ab-robot {
+    position: relative;
+    width: 273px;
+    height: 530px;
+}
+
+.ab-robot__outline,
+.ab-robot__photo {
+    position: absolute;
+    width: 254px;
+    height: 521px;
+    border: 1px solid var(--divider-100);
+    border-radius: 180px;
+}
+
+.ab-robot__outline--1 {
+    left: 10px;
+    top: 9px;
+}
+
+.ab-robot__outline--2 {
+    left: 19px;
+    top: 0;
+}
+
+.ab-robot__photo {
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    background: #071226;
+    box-shadow: 0 30px 50px -10px var(--primary-500);
+}
+
+.ab-robot__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   Competitive advantages: 4 + 2 grid between hairlines
+   -------------------------------------------------------------------------- */
+.ab-adv {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 16px;
+}
+
+.ab-adv__sep {
+    display: none;
+}
+
+.ab-adv__sep.grid-sep--top,
+.ab-adv__sep.grid-sep--bottom,
+.ab-adv__sep.is-r4 {
+    display: block;
+}
+
+/* Second row: the two remaining items sit in the middle columns */
+.ab-adv__item:nth-of-type(5) {
+    grid-column: 2;
+}
+
+.ab-adv__item:nth-of-type(6) {
+    grid-column: 3;
+}
+
+.ab-adv__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: 8px;
+    text-align: center;
+}
+
+.ab-adv__title {
+    margin-top: 16px;
+    color: var(--neutral-950);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 22px;
+}
+
+.ab-adv__text {
+    margin-top: 8px;
+    color: var(--primary-700);
+    font-size: 12px;
+    line-height: 19px;
+}
+
+/* --------------------------------------------------------------------------
+   Target industries
+   -------------------------------------------------------------------------- */
+.ab-ind {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ab-ind__card {
+    position: relative;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #020611;
+    isolation: isolate;
+}
+
+.ab-ind__card picture,
+.ab-ind__card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ab-ind__card img {
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+}
+
+.ab-ind__card:hover img {
+    transform: scale(1.04);
+}
+
+.ab-ind__label {
+    position: absolute;
+    inset: auto 24px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--white);
+}
+
+.ab-ind__label h3 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+}
+
+/* --------------------------------------------------------------------------
+   Certificates (dark card)
+   -------------------------------------------------------------------------- */
+.ab-certs {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 56px;
+    border-radius: 24px;
+    background: var(--neutral-950);
+    color: var(--white);
+    text-align: center;
+}
+
+.ab-certs__head {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ab-certs__title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 28px;
+}
+
+.ab-certs__subtitle {
+    color: var(--primary-500);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 19px;
+}
+
+.ab-certs__grid {
+    direction: ltr;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 312px));
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.ab-certs__grid li {
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--neutral-900);
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.ab-certs__divider {
+    width: 100%;
+    height: 1px;
+    margin: 40px 0;
+    border: 0;
+    background: var(--neutral-900);
+}
+
+.ab-certs__text {
+    font-size: 14px;
+    line-height: 22px;
+}
+
+.ab-certs__cta {
+    margin-top: 40px;
+    color: var(--primary-950);
+}
+
+/* --------------------------------------------------------------------------
+   Our commitment: numbered steps on a timeline
+   -------------------------------------------------------------------------- */
+.ab-commit__text {
+    max-width: 734px;
+    margin-inline: auto;
+    color: #000;
+    font-size: 14px;
+    line-height: 22px;
+    text-align: center;
+}
+
+.ab-steps {
+    --step-gap: 20px;
+
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--step-gap);
+}
+
+/* Line through the dots, from the first centre to the last */
+.ab-steps::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    inset-inline: calc((100% - 3 * var(--step-gap)) / 8);
+    height: 1px;
+    background: var(--divider-100);
+}
+
+.ab-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.ab-step__dot {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--primary-300);
+    border-radius: 50%;
+    background: var(--white);
+}
+
+.ab-step__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ab-step__num {
+    margin-top: 1px;
+    color: var(--primary-500);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 37px;
+}
+
+.ab-step__title {
+    color: var(--neutral-950);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 31px;
+}
+
+.ab-step__text {
+    margin-top: 1px;
+    color: var(--neutral-700);
+    font-size: 12px;
+    line-height: 19px;
+}
+
+/* ==========================================================================
+   Small desktop — 1024 to 1279
+   ========================================================================== */
+@media (max-width: 1279.98px) {
+    .page-about {
+        --footer-gap: 132px;
+    }
+
+    .ab {
+        padding-top: 168px;
+    }
+
+    .ab-split,
+    .ab-team {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ab-acc {
+        width: min(646px, 100%);
+    }
+
+    .ab-services__content {
+        --sep-end: 0px;
+    }
+
+    .ab-ind {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ab-certs__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ab-steps {
+        --step-gap: 32px;
+    }
+}
+
+/* ==========================================================================
+   Tablet — 768 to 1023
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+    .page-about {
+        --footer-gap: 154px;
+    }
+
+    .ab {
+        padding-top: 125px;
+    }
+
+    /* Intro: photo on top, text below */
+    .ab-intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .ab-intro .ab-split__media {
+        order: -1;
+    }
+
+    .ab-intro .ab-split__kicker {
+        font-size: 20px;
+        line-height: 31px;
+    }
+
+    .ab-intro .ab-split__title {
+        font-size: 24px;
+        line-height: 37px;
+    }
+
+    .ab-acc {
+        width: 100%;
+    }
+
+    .ab-services__body {
+        grid-template-columns: 238px minmax(0, 1fr);
+    }
+
+    .ab-services__content {
+        gap: 11px;
+    }
+
+    .ab-services__cta {
+        align-self: stretch;
+    }
+
+    .ab-robot {
+        width: 238px;
+        height: 462px;
+    }
+
+    .ab-robot__outline,
+    .ab-robot__photo {
+        width: 221px;
+        height: 454px;
+        border-radius: 157px;
+    }
+
+    .ab-robot__outline--1 {
+        left: 8px;
+        top: 8px;
+    }
+
+    .ab-robot__outline--2 {
+        left: 17px;
+    }
+
+    .ab-services__list li {
+        padding: 11px 0;
+        font-size: 12px;
+        line-height: 19px;
+    }
+
+    .ab-services__list li:first-child {
+        padding-top: 0;
+    }
+
+    /* Advantages: 3 + 3 */
+    .ab-adv {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ab-adv__item:nth-of-type(5),
+    .ab-adv__item:nth-of-type(6) {
+        grid-column: auto;
+    }
+
+    .ab-adv__sep.is-r4 {
+        display: none;
+    }
+
+    .ab-adv__sep.is-r3 {
+        display: block;
+    }
+
+    .ab-ind {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ab-ind__card {
+        height: 300px;
+    }
+
+    .ab-team .ab-split__media {
+        height: 433px;
+    }
+
+    .ab-certs__grid li {
+        font-size: 12px;
+        line-height: 19px;
+    }
+}
+
+/* ==========================================================================
+   Mobile — < 768
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    .page-about {
+        --footer-gap: 102px;
+    }
+
+    .ab {
+        padding-top: 121px;
+    }
+
+    .ab-split,
+    .ab-team {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .ab-split__media {
+        order: -1;
+    }
+
+    .ab-intro .ab-split__media {
+        height: auto;
+        max-height: 477px;
+        aspect-ratio: 1;
+    }
+
+    .ab-intro .ab-split__kicker {
+        font-size: 28px;
+        line-height: 43px;
+    }
+
+    .ab-intro .ab-split__title {
+        font-size: 20px;
+        line-height: 31px;
+    }
+
+    .ab-team .ab-split__media {
+        height: 272px;
+    }
+
+    /* Mission first on mobile */
+    .ab-pillars {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ab-pillar--mission {
+        order: -1;
+    }
+
+    .ab-acc__panel {
+        padding-inline-start: 63px;
+    }
+
+    .ab-services {
+        padding: 40px 16px;
+    }
+
+    .ab-services__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ab-robot {
+        justify-self: center;
+        width: 273px;
+        height: 380px;
+    }
+
+    .ab-robot__outline,
+    .ab-robot__photo {
+        width: 254px;
+        height: 374px;
+        border-radius: 180px;
+    }
+
+    .ab-robot__outline--1 {
+        left: 10px;
+        top: 6px;
+    }
+
+    .ab-robot__outline--2 {
+        left: 19px;
+    }
+
+    .ab-services__content {
+        --sep-end: 41px;
+
+        gap: 14px;
+    }
+
+    .ab-services__list li {
+        padding: 13px 0 14px;
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    /* Advantages: one per row, divided by hairlines */
+    .ab-adv {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .ab-adv__sep,
+    .ab-adv__sep.is-r3 {
+        display: block;
+    }
+
+    .ab-ind {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ab-certs {
+        padding: 40px 16px;
+    }
+
+    .ab-certs__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ab-certs__grid li {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    /* Commitment: vertical timeline, dots on the start side */
+    .ab-steps {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .ab-steps::before {
+        top: 10px;
+        bottom: 98px;
+        inset-inline: auto 9.5px;
+        width: 1px;
+        height: auto;
+    }
+
+    .ab-step {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 16px;
+        text-align: right;
+    }
+
+    .ab-step__dot {
+        flex: none;
+    }
+
+    .ab-step__body {
+        flex: 1;
+        align-items: flex-start;
+    }
+
+    .ab-step__num {
+        margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ab-acc__panel {
+        animation: none;
+    }
+
+    .ab-ind__card img {
+        transition: none;
+    }
+}

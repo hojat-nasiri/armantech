@@ -1,0 +1,311 @@
+/* ==========================================================================
+   Customers page (Figma: "Customers" — Large/Small Desktop, Tablet, Mobile)
+   Uses the tokens and breakpoints from app.css:
+     ≥1280 large desktop · 1024–1279 small desktop · 768–1023 tablet · <768 mobile
+   ========================================================================== */
+
+.page-customers {
+    --footer-gap: 129px;
+}
+
+.clients {
+    display: flex;
+    flex-direction: column;
+    gap: 120px;
+    padding-top: 205px;
+}
+
+.clients__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   Logo wall: 4 × 3 grid, rows separated by a hairline with "+" marks on the
+   page guide lines
+   -------------------------------------------------------------------------- */
+.logo-wall {
+    --mark: var(--primary-300);
+
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 34.5px 16px; /* 34.5 + 11 (divider) + 34.5 = 80px between rows */
+}
+
+.logo-wall__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+    padding: 24px;
+    border-radius: 16px;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.logo-wall__item img {
+    flex: none;
+    max-width: 100%;
+    height: auto;
+    transition: transform 0.25s var(--ease);
+}
+
+.logo-wall__item:hover {
+    background: var(--bg-base);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.logo-wall__item:hover img {
+    transform: scale(1.04);
+}
+
+/* Divider row */
+.logo-wall__sep {
+    position: relative;
+    display: none;
+    grid-column: 1 / -1;
+    height: 11px;
+    direction: ltr; /* marks are positioned from the left like the guide lines */
+}
+
+.logo-wall__sep--row {
+    display: block;
+}
+
+.logo-wall__sep::before {
+    content: "";
+    position: absolute;
+    inset: 5px 0 auto;
+    height: 1px;
+    background: var(--divider-50);
+}
+
+.logo-wall__mark {
+    position: absolute;
+    top: 0;
+    width: 11px;
+    height: 11px;
+}
+
+/* "+" built from two hairlines */
+.logo-wall__mark::before,
+.logo-wall__mark::after {
+    content: "";
+    position: absolute;
+    background: var(--mark);
+}
+
+.logo-wall__mark::before {
+    top: 0;
+    left: 5px;
+    width: 1px;
+    height: 11px;
+}
+
+.logo-wall__mark::after {
+    top: 5px;
+    left: 0;
+    width: 11px;
+    height: 1px;
+}
+
+/* Marks sit on the guide lines (35 / 36 / 36 / 35 of the container) */
+.logo-wall__mark--a {
+    left: calc(35 / 142 * 100% - 5px);
+}
+
+.logo-wall__mark--b {
+    left: calc(50% - 5px);
+}
+
+.logo-wall__mark--c {
+    left: calc(107 / 142 * 100% - 5px);
+}
+
+/* Half marks on the container edges */
+.logo-wall__mark--edge-start,
+.logo-wall__mark--edge-end {
+    width: 6px;
+}
+
+.logo-wall__mark--edge-start {
+    right: 0;
+}
+
+.logo-wall__mark--edge-start::before {
+    left: auto;
+    right: 0;
+}
+
+.logo-wall__mark--edge-start::after,
+.logo-wall__mark--edge-end::after {
+    width: 6px;
+}
+
+.logo-wall__mark--edge-end {
+    left: 0;
+}
+
+.logo-wall__mark--edge-end::before {
+    left: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   CTA banner (shares .banner from the home page; geometry differs per frame)
+   -------------------------------------------------------------------------- */
+.clients__cta {
+    scroll-margin-top: 24px;
+}
+
+/* ==========================================================================
+   Small desktop — 1024 to 1279
+   ========================================================================== */
+@media (max-width: 1279.98px) {
+    .page-customers {
+        --footer-gap: 139px;
+    }
+
+    .clients {
+        padding-top: 168px;
+    }
+
+    .banner--clients {
+        min-height: 324px;
+        padding: 60px 390px 60px 40px;
+    }
+
+    .banner--clients .banner__media {
+        top: 0;
+        right: -34px;
+        width: 511px;
+        height: 324px;
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   Tablet — 768 to 1023
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+    .page-customers {
+        --footer-gap: 116px;
+    }
+
+    .clients {
+        padding-top: 125px;
+    }
+
+    .logo-wall__item {
+        padding: 24px 8px;
+    }
+
+
+
+    .banner--clients {
+        align-items: center;
+        min-height: 302px;
+        padding: 40px 390px 40px 24px;
+    }
+
+    .banner--clients .banner__media {
+        top: 0;
+        right: -17px;
+        width: 477px;
+        height: 302px;
+    }
+
+    .banner--clients .banner__title {
+        font-size: 24px;
+    }
+
+    .banner--clients .banner__cta {
+        width: auto;
+    }
+}
+
+/* Tablet only: the design draws some logos a little smaller */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+    .logo-wall__item img {
+        width: var(--tw);
+    }
+}
+
+/* ==========================================================================
+   Mobile — < 768
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    .page-customers {
+        --footer-gap: 95px;
+    }
+
+    .clients {
+        padding-top: 121px;
+    }
+
+    .section-heading__title {
+        font-size: 28px;
+    }
+
+    .section-heading__subtitle {
+        text-align: center;
+    }
+
+    /* One logo per row, each followed by a divider; corner marks frame the list */
+    .logo-wall {
+        grid-template-columns: minmax(0, 1fr);
+        padding-block: 32px;
+        background:
+            linear-gradient(var(--mark), var(--mark)) right 0 top 0 / 6px 1px no-repeat,
+            linear-gradient(var(--mark), var(--mark)) right 0 top 0 / 1px 5px no-repeat,
+            linear-gradient(var(--mark), var(--mark)) left 0 top 0 / 6px 1px no-repeat,
+            linear-gradient(var(--mark), var(--mark)) left 1px top 0 / 1px 5px no-repeat,
+            linear-gradient(var(--mark), var(--mark)) right 0 bottom 0 / 6px 1px no-repeat,
+            linear-gradient(var(--mark), var(--mark)) right 0 bottom 0 / 1px 5px no-repeat,
+            linear-gradient(var(--mark), var(--mark)) left 0 bottom 0 / 6px 1px no-repeat,
+            linear-gradient(var(--mark), var(--mark)) left 1px bottom 0 / 1px 5px no-repeat;
+    }
+
+    .logo-wall__item {
+        padding: 24px;
+    }
+
+    .logo-wall__sep {
+        display: block;
+    }
+
+    /* Mobile guide lines: 110 / 125 / 108 of 343 */
+    .logo-wall__mark--a {
+        left: calc(110 / 343 * 100% - 5px);
+    }
+
+    .logo-wall__mark--b {
+        left: calc(235 / 343 * 100% - 5px);
+    }
+
+    .logo-wall__mark--c {
+        display: none;
+    }
+
+    .banner--clients {
+        min-height: 0;
+        padding: 32px 32px 0;
+    }
+
+    .banner--clients .banner__media {
+        top: auto;
+        right: auto;
+        width: calc(100% + 64px);
+        height: auto;
+        margin-top: 49px;
+    }
+
+    /* The mobile artwork already carries its own top fade */
+    .banner--clients .banner__media::after {
+        content: none;
+    }
+
+    .banner--clients .banner__cta {
+        width: 100%;
+    }
+}

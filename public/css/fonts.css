@@ -1,0 +1,69 @@
+/*
+ * Typography
+ * ----------
+ * The Figma design uses "Yekan Bakh" (commercial font by Fontiran).
+ * If the font is installed on the visitor's machine it is used directly (local()).
+ * To ship it as a web font, put your licensed files in public/fonts/yekan-bakh/
+ * (YekanBakh-Regular.woff2, YekanBakh-SemiBold.woff2, YekanBakh-Bold.woff2) and
+ * uncomment the url() lines below.
+ *
+ * Vazirmatn (SIL Open Font License) is bundled as the fallback.
+ */
+@font-face {
+    font-family: "Yekan Bakh";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: local("Yekan Bakh"), local("YekanBakh-Regular"), local("Yekan Bakh Regular")
+        /* , url("../fonts/yekan-bakh/YekanBakh-Regular.woff2") format("woff2") */;
+}
+
+@font-face {
+    font-family: "Yekan Bakh";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: local("Yekan Bakh SemiBold"), local("YekanBakh-SemiBold")
+        /* , url("../fonts/yekan-bakh/YekanBakh-SemiBold.woff2") format("woff2") */;
+}
+
+@font-face {
+    font-family: "Yekan Bakh";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: local("Yekan Bakh Bold"), local("YekanBakh-Bold")
+        /* , url("../fonts/yekan-bakh/YekanBakh-Bold.woff2") format("woff2") */;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/vazirmatn/Vazirmatn-Regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/vazirmatn/Vazirmatn-Medium.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/vazirmatn/Vazirmatn-SemiBold.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("../fonts/vazirmatn/Vazirmatn-Bold.woff2") format("woff2");
+}
